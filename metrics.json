@@ -1,0 +1,10 @@
+{
+    "phase": 2,
+    "idle_ram_mb": 275.0,
+    "target_ram_mb": 150.0,
+    "progress": "40%",
+    "active_tabs": 5,
+    "sleeping_tabs": 4,
+    "gpu_memory_mb": 537.0,
+    "status": "Phase 2 Lifecycle engine adapted for <webview>. Tabs successfully discard background renderers."
+}

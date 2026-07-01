@@ -1,0 +1,4 @@
+allowBuilds:
+  better-sqlite3: set this to true or false
+  electron-winstaller: set this to true or false
+  lzma-native: set this to true or false

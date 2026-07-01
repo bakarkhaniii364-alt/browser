@@ -1,0 +1,93 @@
+/* Attic themes - premium collection */
+
+[data-theme="matcha"] {
+  --bg-main: #e8eedf;
+  --bg-window: #f9faf7;
+  --bg-header: #c0cfb1;
+  --border: #2d4a22;
+  --primary: #4a7c59;
+  --accent: #f4d06f;
+  --text-main: #2d4a22;
+  --text-muted: #647d59;
+}
+
+[data-theme="midnight"] {
+  --bg-main: #0f172a;
+  --bg-window: #0b0f19;
+  --bg-header: #334155;
+  --border: #94a3b8;
+  --primary: #38bdf8;
+  --accent: #818cf8;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+}
+
+[data-theme="latte"] {
+  --bg-main: #f5f5f5;
+  --bg-window: #ffffff;
+  --bg-header: #e6e6e6;
+  --border: #4d4d4d;
+  --primary: #8c8c8c;
+  --accent: #d4d4d4;
+  --text-main: #333333;
+  --text-muted: #666666;
+  --btn-hover: #e0e0e0;
+}
+
+[data-theme="oceanic"] {
+  --bg-main: #1b2b34;
+  --bg-window: #24343d;
+  --bg-header: #4f5b66;
+  --border: #5fb3b3;
+  --primary: #6699cc;
+  --accent: #fac863;
+  --text-main: #d8dee9;
+  --text-muted: #65737e;
+  --btn-hover: #343d46;
+}
+
+[data-theme="solarized"] {
+  --bg-main: #fdf6e3;
+  --bg-window: #eee8d5;
+  --bg-header: #93a1a1;
+  --border: #586e75;
+  --primary: #268bd2;
+  --accent: #cb4b16;
+  --text-main: #073642;
+  --text-muted: #657b83;
+  --btn-hover: #e6dfc8;
+}
+
+[data-theme="retro"] {
+  --bg-main: #c0c0c0;
+  --bg-window: #ffffff;
+  --bg-header: #808080;
+  --border: #000000;
+  --primary: #000080;
+  --accent: #ff0000;
+  --text-main: #000000;
+  --text-muted: #404040;
+  --btn-hover: #a0a0a0;
+}
+
+[data-theme="rose"] {
+  --bg-main: #fff1f2;
+  --bg-window: #ffffff;
+  --bg-header: #ffe4e6;
+  --border: #9f1239;
+  --primary: #e11d48;
+  --accent: #f43f5e;
+  --text-main: #4c0519;
+  --text-muted: #881337;
+  --btn-hover: #fecdd3;
+}
+
+/* Browser UI Specific Mappings */
+[data-theme] {
+    --bg-toolbar: var(--bg-header);
+    --bg-address: var(--bg-window);
+    --bg-menu: var(--bg-window);
+    --shadow: var(--border);
+    --border-width: 2px;
+    --radius: 6px;
+}

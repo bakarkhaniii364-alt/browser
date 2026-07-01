@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shampan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Pixelify+Sans:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="themes.css">
+    <link rel="stylesheet" href="attic-themes.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="h-screen w-screen flex flex-col selection:bg-[var(--primary)] selection:text-white">
+
+    <!-- 🌟 FIRST-TIME ONBOARDING EXPERIENCE -->
+    <div id="onboarding-overlay" class="hidden fixed inset-0 z-[5000] bg-[var(--bg-main)] flex flex-col items-center justify-center p-8 no-drag">
+        <div class="max-w-xl w-full flex flex-col items-center text-center gap-6">
+            <h1 class="text-5xl font-black tracking-tight text-[var(--text-main)]">WELCOME TO SHAMPAN</h1>
+            <p class="text-sm font-bold opacity-70 tracking-widest text-[var(--text-main)]">Where you are 100% in control of your data.</p>
+            
+            <div class="w-full mt-8 flex flex-col gap-4">
+                <input type="text" id="onboard-name" class="chunky-border w-full px-6 py-4 text-center text-xl font-bold bg-[var(--bg-window)]" placeholder="ENTER YOUR NAME (OR LEAVE BLANK)">
+                <button id="btn-finish-onboard" class="chunky-btn w-full py-4 text-xl tracking-widest bg-[var(--accent)] text-[var(--text-on-accent)]">CONTINUE AS USER 1</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- GLOBAL OVERLAY FOR CLICK-AWAY -->
+    <div id="global-overlay" onclick="hideMenus()" class="fixed inset-0 z-[1000] bg-transparent hidden pointer-events-none"></div>
+
+    <!-- ROOT LEVEL MENUS -->
+    <div id="main-menu" class="hidden-menu root-menu fixed w-72 chunky-menu py-1 text-[11px] font-bold z-[1001] right-4 top-[100px]">
+        <button class="chunky-menu-item" id="menu-new-tab">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-plus-square"></i> New tab</div>
+                <span class="opacity-40 text-[9px]">Ctrl+T</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-new-window">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-window"></i> New window</div>
+                <span class="opacity-40 text-[9px]">Ctrl+N</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-new-incognito">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-detective"></i> New InPrivate window</div>
+                <span class="opacity-40 text-[9px]">Ctrl+Shift+N</span>
+            </div>
+        </button>
+        <div class="chunky-divider my-1"></div>
+        <div class="px-4 py-2 flex items-center justify-between hover:bg-[var(--bg-main)]">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-magnifying-glass-plus"></i> Zoom</div>
+            <div class="flex items-center gap-3 chunky-border px-2 py-0.5 rounded bg-[var(--bg-window)] no-drag">
+                <button id="zoom-out" class="hover:text-[var(--accent)]"><i class="ph-bold ph-minus"></i></button>
+                <span id="zoom-level" class="text-[10px] w-8 text-center">100%</span>
+                <button id="zoom-in" class="hover:text-[var(--accent)]"><i class="ph-bold ph-plus"></i></button>
+            </div>
+        </div>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item" id="menu-favorites">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-star"></i> Favorites</div>
+                <span class="opacity-40 text-[9px]">Ctrl+Shift+O</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-history">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-clock-counter-clockwise"></i> History</div>
+                <span class="opacity-40 text-[9px]">Ctrl+H</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-downloads">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-download-simple"></i> Downloads</div>
+                <span class="opacity-40 text-[9px]">Ctrl+J</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-userscripts">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-puzzle-piece"></i> Userscripts</div>
+        </button>
+        <button class="chunky-menu-item" id="menu-passwords">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-key"></i> Passwords</div>
+        </button>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item" id="menu-clear-data">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-trash"></i> Delete browsing data</div>
+                <span class="opacity-40 text-[9px]">Ctrl+Shift+Del</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-print">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-printer"></i> Print</div>
+                <span class="opacity-40 text-[9px]">Ctrl+P</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-screenshot">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-camera"></i> Screenshot</div>
+                <span class="opacity-40 text-[9px]">Ctrl+Shift+S</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="menu-find">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-magnifying-glass"></i> Find on page</div>
+                <span class="opacity-40 text-[9px]">Ctrl+F</span>
+            </div>
+        </button>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item" id="menu-settings">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-gear"></i> Settings</div>
+        </button>
+        <button class="chunky-menu-item text-red-500" id="menu-quit">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-power"></i> Close Shampan Browser</div>
+        </button>
+    </div>
+
+    <div id="downloads-menu" class="hidden-menu root-menu fixed w-80 chunky-menu py-2 text-[11px] font-bold z-[1001] right-12 top-[100px] max-h-96 flex flex-col">
+        <div class="px-4 py-2 flex items-center justify-between chunky-border-b bg-[var(--bg-header)]">
+            <span class="text-sm font-black tracking-tight">DOWNLOADS</span>
+            <button onclick="viewDownloads()" class="text-[var(--primary)] hover:underline text-[10px]">SEE ALL</button>
+        </div>
+        <div id="downloads-flyout-list" class="flex-1 overflow-y-auto p-2 flex flex-col gap-2">
+        </div>
+    </div>
+
+    <div id="tab-context-menu" class="hidden-menu root-menu fixed w-72 chunky-menu py-1 text-[11px] font-bold z-[1001]">
+        <button class="chunky-menu-item" id="tab-menu-right">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-plus-square"></i> New tab to the right</div>
+        </button>
+        <button class="chunky-menu-item" id="tab-menu-group">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-folders"></i> Add tab to new group</div>
+        </button>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item" id="tab-menu-reload">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-arrows-clockwise"></i> Refresh</div>
+                <span class="opacity-40 text-[9px]">Ctrl+R</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="tab-menu-duplicate">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-copy"></i> Duplicate tab</div>
+                <span class="opacity-40 text-[9px]">Ctrl+Shift+K</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="tab-menu-pin">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-push-pin"></i> Pin tab</div>
+        </button>
+        <button class="chunky-menu-item" id="tab-menu-mute">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-speaker-slash"></i> Mute tab</div>
+                <span class="opacity-40 text-[9px]">Ctrl+M</span>
+            </div>
+        </button>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item" id="tab-menu-pip">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-projector-screen"></i> Picture-in-Picture</div>
+        </button>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item" id="tab-menu-close">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-x"></i> Close tab</div>
+                <span class="opacity-40 text-[9px]">Ctrl+W</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="tab-menu-close-others">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-exclude"></i> Close other tabs</div>
+        </button>
+        <button class="chunky-menu-item" id="tab-menu-close-right">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-arrow-line-right"></i> Close tabs to the right</div>
+        </button>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item" id="tab-menu-reopen">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-clock-counter-clockwise"></i> Reopen closed tab</div>
+                <span class="opacity-40 text-[9px]">Ctrl+Shift+T</span>
+            </div>
+        </button>
+        <button class="chunky-menu-item" id="tab-menu-vertical">
+            <div class="flex items-center justify-between w-full">
+                <div class="flex items-center gap-3"><i class="ph-bold ph-columns"></i> Toggle vertical tabs</div>
+                <span class="opacity-40 text-[9px]">Ctrl+Shift+,</span>
+            </div>
+        </button>
+    </div>
+
+    <div id="webview-context-menu" class="hidden-menu root-menu fixed w-64 chunky-menu py-1 text-[11px] font-bold z-[2000]">
+    </div>
+
+    <!-- PASSWORD BUBBLE -->
+    <div id="password-bubble" class="hidden fixed top-32 right-12 w-80 chunky-menu p-4 z-[1001] flex flex-col gap-3">
+        <div class="flex items-center gap-3 mb-1">
+            <i class="ph-bold ph-key text-2xl text-[var(--accent)]"></i>
+            <div class="font-black text-sm">SAVE PASSWORD?</div>
+        </div>
+        <div class="flex flex-col gap-2">
+            <input type="text" id="vault-user" class="chunky-border px-3 py-1.5 bg-[var(--bg-window)] text-xs font-bold" placeholder="USERNAME">
+            <input type="password" id="vault-pass" class="chunky-border px-3 py-1.5 bg-[var(--bg-window)] text-xs font-bold" placeholder="PASSWORD">
+        </div>
+        <div class="flex gap-2 mt-2">
+            <button id="btn-vault-save" class="flex-1 chunky-btn py-2 text-xs">SAVE</button>
+            <button id="btn-vault-never" class="flex-1 chunky-btn py-2 text-xs opacity-50">NEVER</button>
+        </div>
+        <button id="btn-vault-close" class="absolute top-2 right-2 text-xs opacity-30 hover:opacity-100"><i class="ph-bold ph-x"></i></button>
+    </div>
+
+    <div id="themes-menu" class="hidden-menu root-menu right-4 top-[100px] w-64 chunky-menu py-2 text-sm font-bold">
+        <div id="themes-list"></div>
+    </div>
+    <div id="profile-menu" class="hidden-menu root-menu right-16 top-[100px] w-64 chunky-menu py-2 text-sm font-bold">
+        <div class="px-4 py-2 opacity-50 text-[10px] border-b mb-1 chunky-border-b">Select Profile</div>
+        <div id="profiles-list"></div>
+        <div class="chunky-divider my-1"></div>
+        <button class="chunky-menu-item opacity-50 cursor-not-allowed">
+            <div class="flex items-center gap-3"><i class="ph-bold ph-plus-circle text-lg"></i> Add Profile</div>
+        </button>
+    </div>
+
+    <!-- ROOT LEVEL SUGGESTIONS -->
+    <div id="omnibox-suggestions" class="hidden root-menu chunky-menu py-2 text-sm font-bold"></div>
+
+    <!-- FIND IN PAGE OVERLAY -->
+    <div id="find-in-page" class="hidden fixed top-32 right-8 w-80 chunky-menu p-3 z-[1001] flex items-center gap-2">
+        <input type="text" id="find-input" class="flex-1 bg-transparent outline-none font-bold text-xs" placeholder="FIND IN PAGE...">
+        <span id="find-results" class="text-[10px] opacity-50 font-bold">0/0</span>
+        <div class="flex gap-1">
+            <button id="find-prev" class="chunky-btn h-6 w-6 flex items-center justify-center text-xs"><i class="ph-bold ph-caret-up"></i></button>
+            <button id="find-next" class="chunky-btn h-6 w-6 flex items-center justify-center text-xs"><i class="ph-bold ph-caret-down"></i></button>
+            <button id="find-close" class="chunky-btn h-6 w-6 flex items-center justify-center text-xs hover:bg-red-500 hover:text-white"><i class="ph-bold ph-x"></i></button>
+        </div>
+    </div>
+
+    <!-- HEADER / TAB BAR -->
+    <div class="relative h-11 select-none chunky-border-b bg-[var(--bg-main)] z-30 no-drag">
+        <!-- DRAG AREA -->
+        <div class="absolute inset-0 right-[180px] drag z-0"></div>
+        
+        <!-- INTERACTION LAYER -->
+        <div class="relative h-full w-full flex items-center z-10 pointer-events-none">
+            <!-- TAB BAR (Constrained) -->
+            <div class="flex items-end gap-1 h-full flex-1 min-w-0 mr-[150px] overflow-hidden pointer-events-auto" id="tab-bar">
+                <button id="add-tab-btn" class="chunky-btn p-1 mb-1 flex items-center justify-center h-7 w-7 shrink-0 relative z-10">
+                    <i class="ph-bold ph-plus"></i>
+                </button>
+            </div>
+
+            <!-- WINDOW CONTROLS -->
+            <div class="flex items-center gap-1 px-3 h-full pointer-events-auto">
+                <button id="win-min" class="chunky-btn h-7 w-7 flex items-center justify-center"><i class="ph ph-minus text-xs"></i></button>
+                <button id="win-max" class="chunky-btn h-7 w-7 flex items-center justify-center"><i class="ph ph-corners-out text-xs"></i></button>
+                <button id="win-close" class="chunky-btn h-7 w-7 flex items-center justify-center hover:bg-red-500 hover:text-white"><i class="ph ph-x text-xs"></i></button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOOLBAR -->
+    <div class="h-12 flex items-center px-4 gap-3 relative z-20 chunky-border-b bg-[var(--bg-header)] drag">
+        <div id="loading-bar" class="absolute bottom-0 left-0 h-[3px] bg-[var(--primary)] w-0 transition-all duration-300 ease-out z-50"></div>
+        <div class="flex items-center gap-1.5 shrink-0 no-drag">
+            <button class="chunky-btn w-8 h-8 flex items-center justify-center" id="btn-toggle-tabs"><i class="ph-bold ph-columns"></i></button>
+            <div class="w-px h-6 bg-[var(--border)] mx-1 opacity-20"></div>
+            <button class="chunky-btn w-8 h-8 flex items-center justify-center" id="btn-back"><i class="ph-bold ph-arrow-left text-xs"></i></button>
+            <button class="chunky-btn w-8 h-8 flex items-center justify-center" id="btn-forward"><i class="ph-bold ph-arrow-right text-xs"></i></button>
+            <button class="chunky-btn w-8 h-8 flex items-center justify-center" id="btn-reload"><i class="ph-bold ph-arrows-clockwise text-xs" id="reload-icon"></i></button>
+        </div>
+        <div class="flex-1 relative no-drag">
+            <div class="flex items-center px-3 py-1 chunky-border chunky-shadow-sm bg-[var(--bg-window)] rounded-[var(--radius)]">
+                <i class="ph-bold ph-lock-key mr-2 opacity-50 text-xs"></i>
+                <input type="text" id="address-bar" class="w-full bg-transparent outline-none text-xs font-bold" placeholder="SEARCH OR ENTER URL..." autocomplete="off">
+                <button id="btn-reader" class="mx-1 text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors text-xs"><i class="ph-bold ph-article-ny-times"></i></button>
+                <button id="btn-install-ext" class="hidden mx-1 text-[var(--primary)] hover:opacity-70 transition-opacity text-[10px] font-black flex items-center gap-1 chunky-border px-2 py-0.5 rounded-full bg-[var(--accent)]"><i class="ph-bold ph-plus-circle"></i> INSTALL</button>
+                <button id="btn-bookmark" class="mx-1 text-[var(--text-muted)] hover:text-[var(--accent)] transition-colors text-xs"><i class="ph-bold ph-star"></i></button>
+                <button id="btn-downloads-flyout" class="mx-1 text-[var(--text-muted)] hover:text-[var(--primary)] transition-colors text-xs relative hidden">
+                    <i class="ph-bold ph-download-simple"></i>
+                    <span id="download-badge" class="absolute -top-1 -right-1 flex h-2 w-2 hidden">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--primary)] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[var(--primary)]"></span>
+                    </span>
+                </button>
+                
+            </div>
+        </div>
+        <div class="flex gap-2 shrink-0 no-drag">
+            <button id="btn-adblock" class="chunky-btn w-8 h-8 flex items-center justify-center text-[var(--primary)] hover:opacity-70 transition-opacity text-xs"><i class="ph-bold ph-shield-check"></i></button>
+            <button id="btn-nobot" class="chunky-btn w-8 h-8 flex items-center justify-center text-[var(--primary)] hover:opacity-70 transition-opacity text-xs" title="Nobot - Bot Hider"><i class="ph-bold ph-robot"></i></button>
+            <div id="adblock-context" class="hidden root-menu chunky-menu" style="position:fixed; z-index:2000; width:200px; display:none;">
+                <button class="chunky-menu-item" id="adblock-pause-site">Pause on this site</button>
+                <button class="chunky-menu-item" id="adblock-pause-hour">Pause for 1 hour</button>
+                <button class="chunky-menu-item" id="adblock-pause-session">Pause until restart</button>
+                <div class="chunky-divider my-1"></div>
+                <button class="chunky-menu-item" id="adblock-open-settings">Open AdBlock settings</button>
+            </div>
+            <button class="chunky-btn w-8 h-8 flex items-center justify-center" id="btn-profile"><i class="ph-bold ph-user-circle"></i></button>
+            <button class="chunky-btn w-8 h-8 flex items-center justify-center" id="btn-main-menu"><i class="ph-bold ph-list"></i></button>
+        </div>
+    </div>
+
+    <!-- MAIN CONTENT AREA (SIDEBAR + WEBVIEW) -->
+    <div class="flex-1 flex overflow-hidden">
+        <!-- VERTICAL TABS SIDEBAR -->
+        <div id="vertical-tabs-sidebar" class="hidden w-64 h-full bg-[var(--bg-main)] chunky-border-r flex flex-col p-3 overflow-y-auto no-drag">
+            <div class="flex items-center justify-between mb-4 px-1">
+                <span class="text-[10px] font-black opacity-50">TABS</span>
+                <button id="add-tab-v" class="chunky-btn w-6 h-6 flex items-center justify-center text-xs"><i class="ph-bold ph-plus"></i></button>
+            </div>
+            <div id="v-tab-list" class="flex flex-col gap-1.5"></div>
+        </div>
+
+        <!-- WEBVIEW CONTAINER -->
+        <div class="flex-1 relative bg-[var(--bg-window)] z-0 flex flex-col overflow-hidden" id="webview-container">
+            <!-- BOOKMARKS BAR -->
+            <div id="bookmarks-bar" class="hidden h-8 flex items-center px-4 gap-4 bg-[var(--bg-main)] chunky-border-b text-[10px] font-bold overflow-hidden z-10 shrink-0"></div>
+            
+            <div class="flex-1 relative w-full h-full" id="wv-root">
+                <!-- SLEEP OVERLAY -->
+                <div id="sleep-overlay" class="hidden absolute inset-0 z-[10] bg-[var(--bg-main)] flex flex-col items-center justify-center no-drag">
+                    <img id="sleep-screenshot" class="absolute inset-0 w-full h-full object-cover grayscale opacity-30 blur-[2px]">
+                    <div class="relative z-10 flex flex-col items-center justify-center p-12 bg-[var(--bg-window)] chunky-border">
+                        <i class="ph-bold ph-moon text-6xl text-[var(--accent)] mb-4 animate-pulse"></i>
+                        <h2 class="text-xl font-black mb-2">TAB IS SLEEPING</h2>
+                        <p class="text-xs opacity-60 mb-6">Memory has been reclaimed to boost performance.</p>
+                        <button class="chunky-btn px-8 py-3 font-bold text-sm" onclick="wakeActiveTab()">WAKE TAB</button>
+                    </div>
+                </div>
+
+                <!-- NEW TAB PAGE -->
+                <div id="newtab-page" class="hidden absolute inset-0 z-[5] bg-[var(--bg-main)] flex flex-col items-center justify-start no-drag p-8">
+                    <!-- Top-right weather/time/date -->
+                    <div class="absolute top-6 right-6 flex flex-col items-end gap-1 text-right">
+                        <div id="nt-weather" class="px-3 py-1 text-xs flex items-center gap-2 rounded-md bg-[var(--bg-window)] chunky-border">
+                            <i class="ph-bold ph-cloud-sun"></i>
+                            <span id="weather-temp">24°C</span>
+                            <span class="opacity-50">•</span>
+                            <span id="weather-desc">Partly cloudy</span>
+                        </div>
+                        <div id="nt-clock" class="text-4xl font-black text-[var(--text-main)] tracking-tight">12:00</div>
+                        <div id="nt-date" class="text-sm font-bold opacity-60">Monday, January 1</div>
+                        <button id="nt-bg-settings-btn" title="Background settings" class="mt-2 px-2 py-1 rounded bg-[var(--bg-window)] chunky-border text-xs">Background</button>
+                    </div>
+
+                    <div class="relative z-10 w-full max-w-2xl flex flex-col items-center gap-4 mt-24">
+                        <div class="text-center">
+                            <h1 class="text-6xl font-black text-[var(--text-main)] tracking-tight mb-1">Shampan</h1>
+                            <p id="welcome-msg" class="text-sm font-bold opacity-60 mb-2">Where you are in control of your data</p>
+                        </div>
+
+                        <div class="w-full flex items-center px-4 py-3 bg-[var(--bg-window)] rounded-lg transition-all focus-within:shadow-md">
+                            <i class="ph-bold ph-magnifying-glass mr-3 text-xl opacity-40"></i>
+                            <input type="text" id="nt-search" class="flex-1 bg-transparent outline-none font-medium text-lg text-[var(--text-main)] placeholder-[var(--text-muted)]" placeholder="Search the web or type a URL...">
+                            <button id="nt-edit-sites" class="ml-3 text-xs opacity-70">Edit</button>
+                        </div>
+
+                        <div id="most-visited" class="flex justify-center gap-4 w-full mt-4 py-2"></div>
+                    </div>
+                </div>
+
+                <!-- New Tab Background Settings Modal -->
+                <div id="nt-bg-settings" class="hidden fixed left-0 right-0 top-0 bottom-0 z-[2000] flex items-center justify-center">
+                    <div class="bg-[var(--bg-window)] chunky-border p-6 rounded-lg w-96">
+                        <h3 class="font-bold text-lg mb-2">Backgrounds</h3>
+                        <div class="text-sm opacity-70 mb-4">Choose pixel art backgrounds and how they should cycle.</div>
+                        <div class="flex items-center justify-between mb-3">
+                            <label class="font-bold">Cycle backgrounds by hour</label>
+                            <input type="checkbox" id="nt-bg-cycle" class="w-5 h-5">
+                        </div>
+                        <div class="flex gap-2 justify-end">
+                            <button id="nt-bg-prev" class="chunky-btn px-3 py-1.5 text-sm">Prev</button>
+                            <button id="nt-bg-next" class="chunky-btn px-3 py-1.5 text-sm">Next</button>
+                            <button id="nt-bg-close" class="chunky-btn px-3 py-1.5 text-sm">Close</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 🕵️ INCOGNITO NEW TAB PAGE -->
+                <div id="incognito-page" class="hidden absolute inset-0 z-[5] bg-[#1a1a1a] flex flex-col items-center justify-center no-drag p-8">
+                    <div class="max-w-2xl w-full flex flex-col items-center gap-6 text-center">
+                        <i class="ph-bold ph-detective text-7xl text-white opacity-80 mb-4"></i>
+                        <h1 class="text-4xl font-black text-white tracking-tight">YOU'VE GONE INCOGNITO</h1>
+                        <p class="text-[11px] font-bold text-white/70 tracking-widest max-w-md">Shampan will not save your browsing history, cookies, site data, or information entered in forms.</p>
+                        
+                        <div class="w-full flex items-center px-6 py-4 chunky-border border-[#444] bg-[#222] chunky-shadow-sm rounded-xl mt-8">
+                            <i class="ph-bold ph-magnifying-glass mr-4 text-xl text-white/30"></i>
+                            <input type="text" id="incognito-search" class="flex-1 bg-transparent outline-none font-bold text-lg text-white" placeholder="SEARCH PRIVATELY OR TYPE URL...">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- INTERNAL PAGE -->
+                <div id="internal-page" class="hidden absolute inset-0 z-10 bg-[var(--bg-window)] flex no-drag">
+                    <div class="w-64 h-full chunky-border-r flex flex-col p-4 bg-[var(--bg-main)]">
+                        <h2 id="internal-page-title" class="text-2xl font-bold mb-8 tracking-tighter">DOWNLOADS</h2>
+                        <div id="internal-sidebar" class="flex flex-col gap-1"></div>
+                    </div>
+                    <div class="flex-1 h-full flex flex-col p-12 overflow-y-auto bg-[var(--bg-window)]">
+                        <div class="max-w-4xl w-full">
+                            <div class="flex items-center justify-between mb-4">
+                                <div id="internal-search" class="w-full hidden">
+                                    <input id="settings-search" placeholder="Search settings..." class="chunky-border w-full px-3 py-2" />
+                                </div>
+                            </div>
+                            <div class="flex items-center justify-between mb-8">
+                                <h1 id="internal-content-title" class="text-4xl font-bold tracking-tighter">All files</h1>
+                            </div>
+                            <div id="internal-page-content" class="flex flex-col gap-4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- READER MODE OVERLAY -->
+    <div id="reader-overlay" class="hidden fixed inset-0 z-[1500] bg-[var(--bg-window)] overflow-y-auto p-12 flex justify-center no-drag">
+        <button id="reader-close" class="fixed top-8 right-8 chunky-btn h-10 w-10 flex items-center justify-center text-xl z-[1600]"><i class="ph-bold ph-x"></i></button>
+        <div class="max-w-3xl w-full flex flex-col gap-8">
+            <h1 id="reader-title" class="text-5xl font-bold tracking-tighter leading-tight"></h1>
+            <div id="reader-meta" class="text-xs font-bold opacity-50 flex gap-4"></div>
+            <div class="chunky-divider"></div>
+            <div id="reader-content" class="text-lg leading-relaxed font-['Space_Mono'] max-w-none"></div>
+        </div>
+    </div>
+
+    <script>
+        // Provide a safe stub for window.browserAPI so early calls won't throw.
+        // The real API from the preload will replace this if present.
+        if (!window.browserAPI) {
+            window.browserAPI = new Proxy({}, {
+                get: (target, prop) => {
+                    return (...args) => {
+                        console.warn(`[STUB] browserAPI.${prop} called but real API not loaded!`);
+                        if (prop === 'getSettings' || prop === 'getHistory' || prop === 'getBookmarks' || prop === 'getDownloads' || prop === 'vaultList' || prop === 'vaultGet') {
+                            return Promise.resolve(null);
+                        }
+                    };
+                }
+            });
+        }
+
+        window.electron = {
+            quit: () => { try { window.browserAPI.quit(); } catch(e) {} },
+            minimize: () => { try { window.browserAPI.minimize(); } catch(e) {} },
+            maximize: () => { try { window.browserAPI.maximize(); } catch(e) {} }
+        };
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>
